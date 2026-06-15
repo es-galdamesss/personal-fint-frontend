@@ -1,0 +1,26 @@
+# Docker Compose configuration for Fintrack Frontend
+# Runs the Next.js frontend application.
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - API_URL=http://fintrack-backend-api:3000
+    container_name: fintrack-frontend
+    restart: always
+    ports:
+      # Map host port 3000 to container port 3000
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      # Points to the Backend API container directly on the shared Docker network
+      - API_URL=${API_URL:-http://fintrack-backend-api:3000}
+    networks:
+      - fintrack-network
+
+networks:
+  fintrack-network:
+    name: fintrack-network
+    external: true
